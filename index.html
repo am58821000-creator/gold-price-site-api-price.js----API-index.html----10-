@@ -2,52 +2,110 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <title>دار السبائك - أسعار المعادن</title>
+  <title>Jawhara Jewellery - أسعار المعادن</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: Arial; text-align: center; background:#111; color:#fff; }
-    .metal { background:#222; padding:20px; margin:15px auto; border-radius:10px; width:300px; }
-    .price { font-size:22px; margin:5px 0; }
-    #timer { margin-top:20px; color:#aaa; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(145deg, #8a0707, #6a0202);
+      color: #fff;
+      text-align: center;
+    }
+    .header {
+      padding: 30px;
+      font-size: 34px;
+      font-weight: bold;
+      color: #f8d86f;
+      text-shadow: 2px 2px #000;
+    }
+    .logo {
+      max-width: 200px;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #f8d86f;
+      border-radius: 12px;
+      padding: 18px;
+      width: 280px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 28px;
+      color: #f8d86f;
+    }
+    .card p {
+      font-size: 20px;
+      margin: 6px 0;
+      color: #fff;
+    }
+    #timer {
+      font-size: 18px;
+      margin-top: 15px;
+      color: #f5e6a1;
+    }
   </style>
 </head>
 <body>
-  <h1>أسعار المعادن بالدينار الكويتي</h1>
 
-  <div class="metal" id="gold24"><strong>ذهب 24:</strong>
-    <div class="price" id="gold24-buy">شراء: ...</div>
-    <div class="price" id="gold24-sell">بيع: ...</div>
+  <div class="header">
+    <!-- ضيف لوغو شركتك هنا -->
+    <img class="logo" src="logo.png" alt="Jawhara Jewellery Logo">
+    Jawhara Jewellery
   </div>
 
-  <div class="metal" id="gold22"><strong>ذهب 22:</strong>
-    <div class="price" id="gold22-buy">شراء: ...</div>
-    <div class="price" id="gold22-sell">بيع: ...</div>
-  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>ذهب 24</h2>
+      <p id="gold24-buy">شراء: ...</p>
+      <p id="gold24-sell">بيع: ...</p>
+    </div>
 
-  <div class="metal" id="gold21"><strong>ذهب 21:</strong>
-    <div class="price" id="gold21-buy">شراء: ...</div>
-    <div class="price" id="gold21-sell">بيع: ...</div>
-  </div>
+    <div class="card">
+      <h2>ذهب 22</h2>
+      <p id="gold22-buy">شراء: ...</p>
+      <p id="gold22-sell">بيع: ...</p>
+    </div>
 
-  <div class="metal" id="gold18"><strong>ذهب 18:</strong>
-    <div class="price" id="gold18-buy">شراء: ...</div>
-    <div class="price" id="gold18-sell">بيع: ...</div>
-  </div>
+    <div class="card">
+      <h2>ذهب 21</h2>
+      <p id="gold21-buy">شراء: ...</p>
+      <p id="gold21-sell">بيع: ...</p>
+    </div>
 
-  <div class="metal" id="silver"><strong>فضة:</strong>
-    <div class="price" id="silver-buy">شراء: ...</div>
-    <div class="price" id="silver-sell">بيع: ...</div>
-  </div>
+    <div class="card">
+      <h2>ذهب 18</h2>
+      <p id="gold18-buy">شراء: ...</p>
+      <p id="gold18-sell">بيع: ...</p>
+    </div>
 
-  <div class="metal" id="platinum"><strong>بلاتينيوم:</strong>
-    <div class="price" id="platinum-buy">شراء: ...</div>
-    <div class="price" id="platinum-sell">بيع: ...</div>
+    <div class="card">
+      <h2>فضة</h2>
+      <p id="silver-buy">شراء: ...</p>
+      <p id="silver-sell">بيع: ...</p>
+    </div>
+
+    <div class="card">
+      <h2>بلاتينيوم</h2>
+      <p id="platinum-buy">شراء: ...</p>
+      <p id="platinum-sell">بيع: ...</p>
+    </div>
   </div>
 
   <div id="timer">تحديث خلال 10 ثواني</div>
 
   <script>
     let countdown = 10;
-    async function loadPrices(){
+    async function loadPrices() {
       try {
         const res = await fetch("/api/price");
         const data = await res.json();
@@ -66,16 +124,19 @@
         document.getElementById("platinum-sell").innerText = `بيع: ${data.platinum.sell}`;
 
         countdown = 10;
-      } catch(e){ console.error(e); }
+      } catch(e) {
+        console.error(e);
+      }
     }
 
-    setInterval(()=>{
+    setInterval(() => {
       countdown--;
-      if(countdown<=0){ loadPrices(); }
+      if(countdown <= 0) loadPrices();
       document.getElementById("timer").innerText = `تحديث خلال ${countdown} ثواني`;
-    },1000);
+    }, 1000);
 
     loadPrices();
   </script>
+
 </body>
 </html>
