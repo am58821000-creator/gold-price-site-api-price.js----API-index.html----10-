@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>دار السبائك - أسعار المعادن</title>
+  <style>
+    body { font-family: Arial; text-align: center; background:#111; color:#fff; }
+    .metal { background:#222; padding:20px; margin:15px auto; border-radius:10px; width:300px; }
+    .price { font-size:22px; margin:5px 0; }
+    #timer { margin-top:20px; color:#aaa; }
+  </style>
+</head>
+<body>
+  <h1>أسعار المعادن بالدينار الكويتي</h1>
+
+  <div class="metal" id="gold24"><strong>ذهب 24:</strong>
+    <div class="price" id="gold24-buy">شراء: ...</div>
+    <div class="price" id="gold24-sell">بيع: ...</div>
+  </div>
+
+  <div class="metal" id="gold22"><strong>ذهب 22:</strong>
+    <div class="price" id="gold22-buy">شراء: ...</div>
+    <div class="price" id="gold22-sell">بيع: ...</div>
+  </div>
+
+  <div class="metal" id="gold21"><strong>ذهب 21:</strong>
+    <div class="price" id="gold21-buy">شراء: ...</div>
+    <div class="price" id="gold21-sell">بيع: ...</div>
+  </div>
+
+  <div class="metal" id="gold18"><strong>ذهب 18:</strong>
+    <div class="price" id="gold18-buy">شراء: ...</div>
+    <div class="price" id="gold18-sell">بيع: ...</div>
+  </div>
+
+  <div class="metal" id="silver"><strong>فضة:</strong>
+    <div class="price" id="silver-buy">شراء: ...</div>
+    <div class="price" id="silver-sell">بيع: ...</div>
+  </div>
+
+  <div class="metal" id="platinum"><strong>بلاتينيوم:</strong>
+    <div class="price" id="platinum-buy">شراء: ...</div>
+    <div class="price" id="platinum-sell">بيع: ...</div>
+  </div>
+
+  <div id="timer">تحديث خلال 10 ثواني</div>
+
+  <script>
+    let countdown = 10;
+    async function loadPrices(){
+      try {
+        const res = await fetch("/api/price");
+        const data = await res.json();
+
+        document.getElementById("gold24-buy").innerText = `شراء: ${data.gold24.buy}`;
+        document.getElementById("gold24-sell").innerText = `بيع: ${data.gold24.sell}`;
+        document.getElementById("gold22-buy").innerText = `شراء: ${data.gold22.buy}`;
+        document.getElementById("gold22-sell").innerText = `بيع: ${data.gold22.sell}`;
+        document.getElementById("gold21-buy").innerText = `شراء: ${data.gold21.buy}`;
+        document.getElementById("gold21-sell").innerText = `بيع: ${data.gold21.sell}`;
+        document.getElementById("gold18-buy").innerText = `شراء: ${data.gold18.buy}`;
+        document.getElementById("gold18-sell").innerText = `بيع: ${data.gold18.sell}`;
+        document.getElementById("silver-buy").innerText = `شراء: ${data.silver.buy}`;
+        document.getElementById("silver-sell").innerText = `بيع: ${data.silver.sell}`;
+        document.getElementById("platinum-buy").innerText = `شراء: ${data.platinum.buy}`;
+        document.getElementById("platinum-sell").innerText = `بيع: ${data.platinum.sell}`;
+
+        countdown = 10;
+      } catch(e){ console.error(e); }
+    }
+
+    setInterval(()=>{
+      countdown--;
+      if(countdown<=0){ loadPrices(); }
+      document.getElementById("timer").innerText = `تحديث خلال ${countdown} ثواني`;
+    },1000);
+
+    loadPrices();
+  </script>
+</body>
+</html>
